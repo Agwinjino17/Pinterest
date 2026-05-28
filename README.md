@@ -1,163 +1,123 @@
-# ✦ PinVault — Pinterest-Inspired Platform
+# 📌 PinVault - Pinterest Clone
 
-A full-stack Pinterest-inspired visual content platform built with **FastAPI + PostgreSQL + React**.
-
----
-
-## 🛠️ Tech Stack
-
-| Layer      | Technology                        |
-|------------|-----------------------------------|
-| Frontend   | React 18 + Vite + React Router v6 |
-| Backend    | FastAPI (Python)                  |
-| Database   | PostgreSQL + SQLAlchemy ORM       |
-| Auth       | JWT (python-jose + passlib/bcrypt)|
-| Styling    | Custom CSS (Dark luxury theme)    |
-| Images     | Local file upload                 |
+A full-stack Pinterest-style application built with **React (Vite)** on the frontend and **FastAPI** on the backend.  
+Users can register, log in, create posts, comment, and upload images — all powered by a modern stack.
 
 ---
 
-## ✅ Features Implemented
-
-### Authentication
-- [x] User Registration & Login
-- [x] JWT-based auth with auto-refresh
-- [x] Protected routes
-- [x] Persistent session (localStorage)
-
-### Feed & Posts
-- [x] Masonry grid layout (Pinterest-style)
-- [x] Infinite scroll pagination
-- [x] Image upload with preview & drag-drop
-- [x] Category filtering
-- [x] Search by title
-- [x] Post detail page
-
-### Social Features
-- [x] Like / Unlike posts
-- [x] Save / Unsave posts
-- [x] Comments (add & delete)
-- [x] User profiles
-
-### UI/UX
-- [x] Dark luxury aesthetic
-- [x] Responsive mobile-first design
-- [x] Skeleton loaders
-- [x] Smooth animations & hover effects
-- [x] Toast notifications
-- [x] Drag-and-drop image upload
+## 🚀 Tech Stack
+- **Frontend**: React 18, Vite, React Router, Axios, Masonry Layout
+- **Backend**: FastAPI, SQLAlchemy, Uvicorn
+- **Database**: MySQL (via PyMySQL)
+- **Other Tools**: Concurrently (for running frontend + backend together)
 
 ---
 
-## 🚀 Setup & Run
+## 📂 Project Structure
+pinterest-clone/
+│
+├── backend/
+│   ├── main.py
+│   ├── core/
+│   │   └── database.py
+│   ├── routers/
+│   │   ├── auth.py
+│   │   ├── posts.py
+│   │   ├── users.py
+│   │   └── comments.py
+│   ├── models/
+│   └── schemas/
+│
+├── frontend/
+│   ├── src/
+│   ├── index.html
+│   ├── vite.config.js
+│   └── package.json
+│
+├── venv/
+└── README.md
 
-### Prerequisites
-- Python 3.10+
-- Node.js 18+
-- PostgreSQL running locally
+Code
 
-### 1. Database
-```sql
-CREATE DATABASE pinvault;
-```
+---
 
-### 2. Backend
+## ⚙️ Setup Instructions
+
+### 1. Clone the repository
 ```bash
+git clone https://github.com/your-username/pinterest-clone.git
+cd pinterest-clone
+2. Backend setup
+bash
 cd backend
 python -m venv venv
-source venv/bin/activate       # Windows: venv\Scripts\activate
+source venv/Scripts/activate   # On Windows
 pip install -r requirements.txt
+Create a .env file in backend/:
 
-# Edit .env with your DB credentials
-cp .env .env.local
+env
+DATABASE_URL=mysql+pymysql://root:yourpassword@localhost:3306/pinvault
+SECRET_KEY=pinvault-super-secret-key-change-in-production
+Run the backend:
 
-uvicorn main:app --reload --port 8000
-```
+bash
+uvicorn backend.main:app --reload
+Backend will be available at:
 
-Backend runs at: http://localhost:8000
-API docs: http://localhost:8000/docs
+API root → http://127.0.0.1:8000 (127.0.0.1 in Bing)
 
-### 3. Frontend
-```bash
+Docs → http://127.0.0.1:8000/docs (127.0.0.1 in Bing)
+
+3. Frontend setup
+bash
 cd frontend
 npm install
+Run the frontend:
+
+bash
 npm run dev
-```
+Frontend will be available at:
 
-Frontend runs at: http://localhost:5173
+http://localhost:5173
 
----
+4. Run both together
+From the frontend folder:
 
-## 📁 Project Structure
+bash
+npm run start-all
+This launches:
 
-```
-pinterest-clone/
-├── backend/
-│   ├── main.py              # App entry point
-│   ├── requirements.txt
-│   ├── .env
-│   ├── core/
-│   │   ├── database.py      # DB connection
-│   │   └── security.py      # JWT + password hashing
-│   ├── models/
-│   │   ├── user.py          # User model
-│   │   └── post.py          # Post, Like, SavedPost, Comment models
-│   ├── schemas/
-│   │   └── schemas.py       # Pydantic schemas
-│   └── routers/
-│       ├── auth.py          # /api/auth/*
-│       ├── posts.py         # /api/posts/*
-│       ├── users.py         # /api/users/*
-│       └── comments.py      # /api/comments/*
-│
-└── frontend/
-    ├── index.html
-    ├── vite.config.js
-    └── src/
-        ├── App.jsx
-        ├── main.jsx
-        ├── index.css         # Global styles + CSS variables
-        ├── api/index.js      # Axios API client
-        ├── context/
-        │   └── AuthContext.jsx
-        ├── components/
-        │   ├── layout/
-        │   │   └── Navbar.jsx
-        │   └── post/
-        │       └── PostCard.jsx
-        └── pages/
-            ├── Home.jsx      # Feed + infinite scroll
-            ├── Login.jsx
-            ├── Register.jsx
-            ├── CreatePost.jsx
-            ├── PostDetail.jsx
-            └── Profile.jsx
-```
+Frontend → http://localhost:5173
+
+Backend → http://127.0.0.1:8000 (127.0.0.1 in Bing)
+
+🔗 API Routes
+POST /api/auth/register → Register new user
+
+POST /api/auth/login → Login
+
+GET /api/posts → Fetch posts
+
+POST /api/posts → Create post
+
+GET /api/users/{id} → Get user profile
+
+POST /api/comments → Add comment
+
+🛠 Development Notes
+Ensure MySQL is running locally with a database named pinvault.
+
+All backend imports must use backend. prefix (e.g., from backend.core.database import get_db).
+
+Use npm run start-all for full stack development convenience.
+
+📜 License
+MIT License © 2026 Your Name
+
+Code
 
 ---
 
-## 🔗 API Endpoints
+This README gives a clear **setup guide, structure overview, and usage instructions**.  
 
-| Method | Endpoint                    | Description         | Auth |
-|--------|-----------------------------|---------------------|------|
-| POST   | /api/auth/register          | Register user       | ❌   |
-| POST   | /api/auth/login             | Login + get token   | ❌   |
-| GET    | /api/auth/me                | Current user        | ✅   |
-| GET    | /api/posts                  | Get posts feed      | ❌   |
-| POST   | /api/posts                  | Create post         | ✅   |
-| GET    | /api/posts/{id}             | Get post detail     | ❌   |
-| DELETE | /api/posts/{id}             | Delete post         | ✅   |
-| POST   | /api/posts/{id}/like        | Toggle like         | ✅   |
-| POST   | /api/posts/{id}/save        | Toggle save         | ✅   |
-| GET    | /api/users/{username}       | User profile        | ❌   |
-| GET    | /api/users/{username}/posts | User's posts        | ❌   |
-| GET    | /api/users/{username}/saved | Saved posts         | ✅   |
-| POST   | /api/comments               | Add comment         | ✅   |
-| GET    | /api/comments/post/{id}     | Get post comments   | ❌   |
-| DELETE | /api/comments/{id}          | Delete comment      | ✅   |
-
----
-
-## 👨‍💻 Built by Agwin Jino J
-- Stack: FastAPI + PostgreSQL + React + Vite
-- Duration: 3 Hours
+👉 Do you want me to also include a **section on proxy configuration in `vite.config.js`** so your frontend a
